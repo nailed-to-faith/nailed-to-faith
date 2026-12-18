@@ -102,7 +102,7 @@ also, &euro;0 or name your own price.<br>
                   display: inline-block;">
             📥 Download your preferred format<br>from <strong>bandcamp.com</strong><br>(€0 or name your own price)
         </a>
-        <p style="color: MediumSeaGreen;"><em><strong>or click play button below to stream</strong></em></p>
+        <p style="color: MediumSeaGreen;"><em><strong>or click play button to stream</strong></em></p>
 
     </div>
 
@@ -149,7 +149,7 @@ also, &euro;0 or name your own price.<br>
                   display: inline-block;">
             📥 Download your preferred format<br>from <strong>bandcamp.com</strong><br>(€0 or name your own price)
         </a>
-        <p style="color: MediumSeaGreen;"><em><strong>or click play button below to stream</strong></em></p>
+        <p style="color: MediumSeaGreen;"><em><strong>or click play button to stream</strong></em></p>
 
     </div>
 
@@ -198,7 +198,7 @@ also, &euro;0 or name your own price.<br>
                   display: inline-block;">
             📥 Download your preferred format<br>from <strong>bandcamp.com</strong><br> (€0 or name your own price)
         </a>
-        <p style="color: MediumSeaGreen;"><em><strong>or click play button below to stream</strong></em></p>
+        <p style="color: MediumSeaGreen;"><em><strong>or click play button to stream</strong></em></p>
 
     </div>
 
@@ -376,6 +376,7 @@ You may not imply that NTF, Nailed To Faith or Paula Jane Green endorses your or
 <h3>God Bless!</h3>
 <div style="height:1em;"></div>
 
+
 <!-- END OF LICENCE BLOCK -->
 
 
@@ -385,6 +386,23 @@ You may not imply that NTF, Nailed To Faith or Paula Jane Green endorses your or
     </footer>
 
 </main>
+
+<script>
+    // Find all audio players on the page
+    const players = document.querySelectorAll('audio');
+
+    players.forEach(player => {
+        // Listen for when a player starts playing
+        player.addEventListener('play', () => {
+            players.forEach(otherPlayer => {
+                // Pause every player except the one that was just clicked
+                if (otherPlayer !== player) {
+                    otherPlayer.pause();
+                }
+            });
+        });
+    });
+</script>
 
 
 </body>
