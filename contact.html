@@ -52,6 +52,7 @@
 
     <h2>Donate</h2>
     <p>Your support helps us continue our ministry and outreach.</p>
+
     <!-- PayPal Donate Button -->
     <div style="margin-top:20px; text-align:center;">
         <p style="font-size:1.3rem; color:Blue; margin-bottom:10px;"><strong>PayPal</strong></p>
@@ -68,18 +69,31 @@
     <!-- Bitcoin Section -->
     <div style="text-align:center; margin-top:20px;">
         <p style="font-size:1.3rem; color:DarkOrange; margin-bottom:10px;">
-            <strong>₿itcoin</strong>
-        </p>
-
-        <p style="font-size:0.95rem; margin-bottom:20px;">
-            bc1qst8uxjk96t2lesly8vfvw0lwv9le4849reegeg
-        </p>
-
-        <p><a href="https://blockstream.info/address/bc1qst8uxjk96t2lesly8vfvw0lwv9le4849reegeg">Our BTC Address at blockstream.info</a></p>
+            <strong>₿itcoin</strong></p>
 
         <img src="images/BTC_QR.jpg" alt="BTC QR Code"
              style="width:155px; margin-bottom:20px;">
     </div>
+
+
+    <div style="margin: 20px 0; padding: 15px; border: 1px solid #ddd; border-radius: 8px; background-color: #f8f9fa; text-align: center;">
+    
+        <!-- Bitcoin Address (Wraps cleanly on small phone screens) -->
+        <p id="btc-address" style="font-family: monospace; font-size: 0.95em; word-break: break-all; margin-top: 0; margin-bottom: 12px; color: #222; background: #fff; padding: 10px; border: 1px solid #eee; border-radius: 4px;">
+        bc1qst8uxjk96t2lesly8vfvw0lwv9le4849reegeg
+        </p>
+
+        <!-- Copy Button (Matches your site's MediumSeaGreen theme) -->
+        <button onclick="copyBtcAddress()" id="copy-btn" style="background-color: MediumSeaGreen; color: white; border: none; padding: 10px 20px; font-size: 16px; border-radius: 6px; cursor: pointer;">
+        📋 Copy BTC Address
+        </button>
+
+    </div>
+    
+    <div style="height:1em;"></div>
+    <div style="margin-top:20px; text-align:center;">
+    <p><a href="https://blockstream.info/address/bc1qst8uxjk96t2lesly8vfvw0lwv9le4849reegeg">our BTC Address at blockstream.info</a></p>
+</div>
 
 
     <footer>
@@ -88,6 +102,27 @@
     </footer>
 
 </main>
+
+<script>
+    function copyBtcAddress() {
+        // Get the text inside the btc-address paragraph
+        const btcText = document.getElementById("btc-address").innerText.trim();
+        const copyBtn = document.getElementById("copy-btn");
+
+        // Copy to clipboard
+        navigator.clipboard.writeText(btcText).then(() => {
+            // Give visual feedback to the user
+            copyBtn.innerText = "✅ Copied!";
+            copyBtn.style.backgroundColor = "#2e8b57";
+
+            // Reset button text after 2.5 seconds
+            setTimeout(() => {
+                copyBtn.innerText = "📋 Copy BTC Address";
+                copyBtn.style.backgroundColor = "MediumSeaGreen";
+            }, 2500);
+        });
+    }
+</script>
 
 </body>
 </html>
